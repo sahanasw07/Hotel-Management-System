@@ -1,0 +1,100 @@
+# Hotel Management System
+
+rooms = {
+    101: {"type": "Single", "price": 1000, "available": True},
+    102: {"type": "Double", "price": 2000, "available": True},
+    103: {"type": "Deluxe", "price": 3000, "available": True},
+    104: {"type": "Single", "price": 1000, "available": True},
+    105: {"type": "Double", "price": 2000, "available": True}
+}
+
+customers = {}
+
+# Display available rooms
+def show_rooms():
+    print("\nAvailable Rooms:")
+    for room_no, details in rooms.items():
+        if details["available"]:
+            print(f"Room {room_no} - {details['type']} - ₹{details['price']}")
+
+# Book a room
+def book_room():
+    show_rooms()
+    room_no = int(input("Enter room number to book: "))
+
+    if room_no in rooms and rooms[room_no]["available"]:
+        name = input("Enter customer name: ")
+        phone = input("Enter phone number: ")
+        days = int(input("Enter number of days: "))
+
+        customers[room_no] = {
+            "name": name,
+            "phone": phone,
+            "days": days
+        }
+
+        rooms[room_no]["available"] = False
+        print("Room booked successfully!")
+
+    else:
+        print("Room not available!")
+
+# Check-in
+def check_in():
+    room_no = int(input("Enter room number for check-in: "))
+    if room_no in customers:
+        print(f"{customers[room_no]['name']} checked in successfully!")
+    else:
+        print("No booking found!")
+
+# Check-out
+def check_out():
+    room_no = int(input("Enter room number for check-out: "))
+    
+    if room_no in customers:
+        days = customers[room_no]["days"]
+        price = rooms[room_no]["price"]
+        total = days * price
+
+        print(f"\nCustomer: {customers[room_no]['name']}")
+        print(f"Total Days: {days}")
+        print(f"Room Price per Day: ₹{price}")
+        print(f"Total Amount: ₹{total}")
+
+        payment = input("Confirm payment (yes/no): ")
+
+        if payment.lower() == "yes":
+            print("Payment successful!")
+            rooms[room_no]["available"] = True
+            del customers[room_no]
+            print("Check-out completed!")
+        else:
+            print("Payment pending!")
+
+    else:
+        print("Invalid room number!")
+
+# Main menu
+while True:
+    print("\n====== HOTEL MANAGEMENT SYSTEM ======")
+    print("1. Show Available Rooms")
+    print("2. Book Room")
+    print("3. Check-in")
+    print("4. Check-out")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        show_rooms()
+    elif choice == "2":
+        book_room()
+    elif choice == "3":
+        check_in()
+    elif choice == "4":
+        check_out()
+    elif choice == "5":
+        print("Thank you for using the system!")
+        break
+    else:
+        print("Invalid choice! Try again.")
